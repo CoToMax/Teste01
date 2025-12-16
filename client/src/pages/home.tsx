@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Layout } from "@/components/layout";
 import { MemeCard } from "@/components/meme-card";
 import { memes } from "@/lib/data";
-import { Search, Filter } from "lucide-react";
+import { Search } from "lucide-react";
 import {
   Pagination,
   PaginationContent,
@@ -72,10 +72,6 @@ export default function Home() {
             <span className="w-3 h-3 bg-accent rounded-full animate-pulse"/>
             ÚLTIMOS MEMES
           </h2>
-          <button className="flex items-center gap-2 font-bold text-sm hover:text-primary">
-            <Filter className="w-4 h-4" />
-            FILTRAR
-          </button>
         </div>
 
         {filteredMemes.length > 0 ? (
