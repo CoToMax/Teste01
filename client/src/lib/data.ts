@@ -1,0 +1,99 @@
+import catMeme from '@assets/generated_images/funny_confused_cat_meme_illustration.png';
+import dogeMeme from '@assets/generated_images/doge_style_shiba_inu_colorful.png';
+import codingMeme from '@assets/generated_images/coding_frustration_stick_figure.png';
+import successMeme from '@assets/generated_images/success_kid_victory_pose_abstract.png';
+
+export interface Meme {
+  id: string;
+  title: string;
+  imageUrl: string;
+  ocrContent: string;
+  explanation: string;
+  culturalReference: string;
+  trend: string;
+  comment: string;
+  tags: string[];
+  date: string;
+  instagramProfile: string;
+}
+
+export const memes: Meme[] = [
+  {
+    id: "1",
+    title: "Confused Cat Logic",
+    imageUrl: catMeme,
+    ocrContent: "Me looking at the code I wrote yesterday vs Me trying to understand it today",
+    explanation: "This meme depicts the universal experience of programmers forgetting their own logic after a short period.",
+    culturalReference: "Based on the 'Woman Yelling at a Cat' format but stylized as a solo confusion moment.",
+    trend: "Tech/Coding humor",
+    comment: "This hits too close to home for anyone who's ever opened a legacy project.",
+    tags: ["coding", "cat", "relatable", "programming"],
+    date: "2024-03-15",
+    instagramProfile: "@programmer_humor"
+  },
+  {
+    id: "2",
+    title: "Vaporwave Doge",
+    imageUrl: dogeMeme,
+    ocrContent: "Much Aesthetic. Very Neon. Wow.",
+    explanation: "A modern reinterpretation of the classic Doge meme, mixing it with Vaporwave aesthetics.",
+    culturalReference: "Doge (Shiba Inu) + Vaporwave art style (80s/90s nostalgia).",
+    trend: "Retro-futurism revival",
+    comment: "The colors on this are oddly satisfying.",
+    tags: ["doge", "vaporwave", "aesthetic", "shiba"],
+    date: "2024-03-14",
+    instagramProfile: "@abstract_doge"
+  },
+  {
+    id: "3",
+    title: "Spaghetti Code Struggles",
+    imageUrl: codingMeme,
+    ocrContent: "I'll just fix this one bug... *rewrites entire backend*",
+    explanation: "A stick figure representing the frustration of 'yak shaving' in development.",
+    culturalReference: "Rage comics descendant, minimalist stick figure humor.",
+    trend: "Minimalist relatable comics",
+    comment: "Every junior dev's nightmare.",
+    tags: ["bug", "fix", "developer", "struggle"],
+    date: "2024-03-12",
+    instagramProfile: "@dev_life_daily"
+  },
+  {
+    id: "4",
+    title: "Abstract Victory",
+    imageUrl: successMeme,
+    ocrContent: "Code runs on first try",
+    explanation: "An abstract, geometric take on the 'Success Kid' feeling.",
+    culturalReference: "Success Kid meme evolution into abstract art.",
+    trend: "Abstract meme art",
+    comment: "A rare but powerful feeling.",
+    tags: ["success", "win", "coding", "abstract"],
+    date: "2024-03-10",
+    instagramProfile: "@geometric_memes"
+  },
+  {
+    id: "5",
+    title: "Friday Deploy",
+    imageUrl: catMeme,
+    ocrContent: "Deploying to production on Friday at 5pm",
+    explanation: "The cat looks worried because friday deploys are notoriously dangerous.",
+    culturalReference: "IT superstitious/best practices humor.",
+    trend: "Corporate IT culture",
+    comment: "Do not do it. Just go home.",
+    tags: ["friday", "deploy", "production", "danger"],
+    date: "2024-03-08",
+    instagramProfile: "@sysadmin_tears"
+  },
+  {
+    id: "6",
+    title: "CSS Is Awesome",
+    imageUrl: codingMeme,
+    ocrContent: "div { center: true; } // if only it were this easy",
+    explanation: "Mocking the complexity of centering things in CSS.",
+    culturalReference: "CSS centering jokes.",
+    trend: "Frontend struggles",
+    comment: "Flexbox saved us all.",
+    tags: ["css", "frontend", "design", "joke"],
+    date: "2024-03-05",
+    instagramProfile: "@css_crimes"
+  }
+];
