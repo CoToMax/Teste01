@@ -31,10 +31,6 @@ export default function MemeDetail() {
               className="w-full h-full object-contain"
             />
           </div>
-          <div className="mt-4 flex justify-between items-center font-mono text-sm">
-            <span>ID: {meme.id.padStart(4, '0')}</span>
-            <span className="bg-black text-white px-2 py-0.5">OCR VERIFICADO</span>
-          </div>
         </div>
 
         {/* Right Column: Details */}
@@ -61,9 +57,9 @@ export default function MemeDetail() {
             <section>
               <h3 className="flex items-center gap-2 text-xl font-bold mb-3 border-b-2 border-black pb-2">
                 <Info className="w-5 h-5" />
-                CONTEÚDO OCR
+                TEXTO DO MEME
               </h3>
-              <p className="font-mono text-lg bg-gray-100 p-4 border-2 border-dashed border-gray-300">
+              <p className="font-mono text-lg bg-gray-100 p-4 border-2 border-dashed border-gray-300 whitespace-pre-wrap">
                 "{meme.ocrContent}"
               </p>
             </section>
@@ -82,14 +78,14 @@ export default function MemeDetail() {
               <div>
                 <h3 className="flex items-center gap-2 text-lg font-bold mb-2 text-accent">
                   <TrendingUp className="w-4 h-4" />
-                  TENDÊNCIA
+                  TENDÊNCIA ATUAL
                 </h3>
                 <p>{meme.trend}</p>
               </div>
               <div>
                 <h3 className="flex items-center gap-2 text-lg font-bold mb-2 text-secondary">
                   <Tag className="w-4 h-4" />
-                  REF. CULTURAL
+                  REFERÊNCIA CULTURAL
                 </h3>
                 <p>{meme.culturalReference}</p>
               </div>
