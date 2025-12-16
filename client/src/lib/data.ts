@@ -95,5 +95,83 @@ export const memes: Meme[] = [
     tags: ["css", "frontend", "design", "joke"],
     date: "2024-03-05",
     instagramProfile: "@css_crimes"
+  },
+  {
+    id: "7",
+    title: "Git Merge Conflict",
+    imageUrl: catMeme,
+    ocrContent: "git merge main -> CONFLICT (content): Merge conflict in file.txt",
+    explanation: "The panic of seeing merge conflicts right before a deadline.",
+    culturalReference: "Developer daily struggles.",
+    trend: "Version control humor",
+    comment: "Always pull before you push.",
+    tags: ["git", "coding", "conflict", "dev"],
+    date: "2024-03-04",
+    instagramProfile: "@git_disasters"
+  },
+  {
+    id: "8",
+    title: "Works on My Machine",
+    imageUrl: dogeMeme,
+    ocrContent: "It works on my machine. *Closes ticket*",
+    explanation: "The classic excuse when a bug cannot be reproduced locally.",
+    culturalReference: "Classic developer catchphrase.",
+    trend: "QA vs Dev rivalry",
+    comment: "Docker fixes this (sometimes).",
+    tags: ["bug", "works-on-my-machine", "qa", "dev"],
+    date: "2024-03-03",
+    instagramProfile: "@works_on_localhost"
+  },
+  {
+    id: "9",
+    title: "Dark Mode Everything",
+    imageUrl: codingMeme,
+    ocrContent: "Opening a light mode website at 3AM",
+    explanation: "The physical pain of white screens in a dark room.",
+    culturalReference: "Dark mode supremacy.",
+    trend: "UI/UX preferences",
+    comment: "My eyes are burning.",
+    tags: ["darkmode", "ui", "design", "pain"],
+    date: "2024-03-02",
+    instagramProfile: "@dark_mode_users"
+  },
+  {
+    id: "10",
+    title: "Stack Overflow Copy Paste",
+    imageUrl: successMeme,
+    ocrContent: "When the code from 2013 works without changes",
+    explanation: "Finding that one ancient forum post that solves your exact niche problem.",
+    culturalReference: "Stack Overflow dependence.",
+    trend: "Legacy code miracles",
+    comment: "Thank you, random user123.",
+    tags: ["stackoverflow", "coding", "help", "miracle"],
+    date: "2024-03-01",
+    instagramProfile: "@stack_overflow_hero"
+  },
+  {
+    id: "11",
+    title: "Infinite Loop",
+    imageUrl: catMeme,
+    ocrContent: "while(true) { panic(); }",
+    explanation: "A visual representation of an infinite loop crashing the browser.",
+    culturalReference: "Programming logic errors.",
+    trend: "Computer science basics",
+    comment: "There goes your RAM.",
+    tags: ["loop", "crash", "coding", "fail"],
+    date: "2024-02-28",
+    instagramProfile: "@infinite_recursion"
+  },
+  {
+    id: "12",
+    title: "Client Requests",
+    imageUrl: dogeMeme,
+    ocrContent: "Can you make the logo bigger? And make it pop?",
+    explanation: "Typical vague feedback from clients that designers hate.",
+    culturalReference: "Freelancer nightmares.",
+    trend: "Client-Designer relations",
+    comment: "Define 'pop'.",
+    tags: ["design", "client", "feedback", "freelance"],
+    date: "2024-02-25",
+    instagramProfile: "@client_from_hell"
   }
 ];

@@ -2,10 +2,21 @@ import { useState } from "react";
 import { Layout } from "@/components/layout";
 import { MemeCard } from "@/components/meme-card";
 import { memes } from "@/lib/data";
-import { Search, Filter, ChevronDown } from "lucide-react";
+import { Search, Filter } from "lucide-react";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
 
 export default function Home() {
   const [search, setSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 6;
   
   const filteredMemes = memes.filter(meme => {
     const query = search.toLowerCase();
@@ -16,6 +27,19 @@ export default function Home() {
       meme.tags.some(tag => tag.toLowerCase().includes(query))
     );
   });
+
+  const totalPages = Math.ceil(filteredMemes.length / itemsPerPage);
+  const currentMemes = filteredMemes.slice(
+    (currentPage - 1) * itemsPerPage,
+    currentPage * itemsPerPage
+  );
+
+  const handlePageChange = (page: number) => {
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   return (
     <Layout>
@@ -33,7 +57,10 @@ export default function Home() {
             placeholder="Pesquise por título, conteúdo ou tag..."
             className="w-full h-14 pl-12 pr-4 bg-white border-4 border-black shadow-hard text-lg font-medium focus:outline-none focus:translate-x-1 focus:translate-y-1 focus:shadow-none transition-all placeholder:text-gray-400"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setCurrentPage(1); // Reset to first page on search
+            }}
           />
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-6 h-6 text-black" />
         </div>
@@ -43,7 +70,7 @@ export default function Home() {
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold flex items-center gap-2">
             <span className="w-3 h-3 bg-accent rounded-full animate-pulse"/>
-            ÚLTIMOS LANÇAMENTOS
+            ÚLTIMOS MEMES
           </h2>
           <button className="flex items-center gap-2 font-bold text-sm hover:text-primary">
             <Filter className="w-4 h-4" />
@@ -54,17 +81,55 @@ export default function Home() {
         {filteredMemes.length > 0 ? (
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-              {filteredMemes.map(meme => (
+              {currentMemes.map(meme => (
                 <MemeCard key={meme.id} meme={meme} />
               ))}
             </div>
             
-            <div className="flex justify-center">
-              <button className="bg-white border-4 border-black px-8 py-3 font-bold text-lg shadow-hard hover:shadow-hard-lg hover:-translate-y-1 transition-all flex items-center gap-2">
-                CARREGAR MAIS
-                <ChevronDown className="w-5 h-5" />
-              </button>
-            </div>
+            <Pagination className="mt-8">
+              <PaginationContent className="bg-white border-4 border-black p-2 shadow-hard">
+                <PaginationItem>
+                  <PaginationPrevious 
+                    href="#" 
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handlePageChange(currentPage - 1);
+                    }}
+                    className={currentPage === 1 ? "pointer-events-none opacity-50" : ""}
+                  />
+                </PaginationItem>
+                
+                {Array.from({ length: totalPages }).map((_, index) => {
+                  const page = index + 1;
+                  return (
+                    <PaginationItem key={page}>
+                      <PaginationLink
+                        href="#"
+                        isActive={currentPage === page}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handlePageChange(page);
+                        }}
+                        className={currentPage === page ? "bg-primary text-white hover:bg-primary hover:text-white border-2 border-black" : "hover:bg-gray-100"}
+                      >
+                        {page}
+                      </PaginationLink>
+                    </PaginationItem>
+                  );
+                })}
+
+                <PaginationItem>
+                  <PaginationNext 
+                    href="#" 
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handlePageChange(currentPage + 1);
+                    }}
+                    className={currentPage === totalPages ? "pointer-events-none opacity-50" : ""}
+                  />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
           </>
         ) : (
           <div className="text-center py-20 bg-white border-4 border-black border-dashed">

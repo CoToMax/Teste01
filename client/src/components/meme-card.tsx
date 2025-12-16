@@ -17,7 +17,7 @@ export function MemeCard({ meme }: { meme: Meme }) {
       </div>
       
       <div className="p-4 flex-1 flex flex-col">
-        <div className="flex items-center justify-between mb-2 text-xs font-bold text-muted-foreground uppercase tracking-wider">
+        <div className="flex items-center justify-between mb-4 text-xs font-bold text-muted-foreground uppercase tracking-wider">
           <span className="flex items-center gap-1">
             <Calendar className="w-3 h-3" />
             {meme.date}
@@ -28,17 +28,9 @@ export function MemeCard({ meme }: { meme: Meme }) {
           </span>
         </div>
         
-        <h3 className="font-display text-xl font-bold leading-tight mb-2 group-hover:text-primary transition-colors line-clamp-2">
-          {meme.title}
-        </h3>
-        
-        <p className="text-sm text-muted-foreground line-clamp-2 mb-4 flex-1">
-          "{meme.ocrContent}"
-        </p>
-        
         <div className="flex flex-wrap gap-2 mt-auto">
           {meme.tags.slice(0, 3).map(tag => (
-            <span key={tag} className="bg-secondary/10 text-secondary-foreground px-2 py-0.5 text-xs font-bold border border-black rounded-sm">
+            <span key={tag} className="bg-secondary text-white px-2 py-0.5 text-xs font-bold border border-black rounded-sm shadow-hard-sm">
               #{tag}
             </span>
           ))}
