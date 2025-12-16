@@ -18,7 +18,7 @@ export default function MemeDetail() {
     <Layout>
       <Link href="/" className="inline-flex items-center gap-2 font-bold hover:text-primary mb-8 group cursor-pointer">
         <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-        BACK TO GALLERY
+        VOLTAR PARA GALERIA
       </Link>
 
       <div className="grid lg:grid-cols-2 gap-12 items-start">
@@ -33,7 +33,7 @@ export default function MemeDetail() {
           </div>
           <div className="mt-4 flex justify-between items-center font-mono text-sm">
             <span>ID: {meme.id.padStart(4, '0')}</span>
-            <span className="bg-black text-white px-2 py-0.5">OCR VERIFIED</span>
+            <span className="bg-black text-white px-2 py-0.5">OCR VERIFICADO</span>
           </div>
         </div>
 
@@ -51,7 +51,7 @@ export default function MemeDetail() {
               {meme.title}
             </h1>
             <div className="flex items-center gap-2 text-muted-foreground font-medium">
-              <span>Source: {meme.instagramProfile}</span>
+              <span>Fonte: {meme.instagramProfile}</span>
               <span>•</span>
               <span>{meme.date}</span>
             </div>
@@ -61,7 +61,7 @@ export default function MemeDetail() {
             <section>
               <h3 className="flex items-center gap-2 text-xl font-bold mb-3 border-b-2 border-black pb-2">
                 <Info className="w-5 h-5" />
-                OCR CONTENT
+                CONTEÚDO OCR
               </h3>
               <p className="font-mono text-lg bg-gray-100 p-4 border-2 border-dashed border-gray-300">
                 "{meme.ocrContent}"
@@ -71,7 +71,7 @@ export default function MemeDetail() {
             <section>
               <h3 className="flex items-center gap-2 text-xl font-bold mb-3 border-b-2 border-black pb-2">
                 <Globe className="w-5 h-5" />
-                EXPLANATION
+                EXPLICAÇÃO
               </h3>
               <p className="text-lg leading-relaxed">
                 {meme.explanation}
@@ -82,14 +82,14 @@ export default function MemeDetail() {
               <div>
                 <h3 className="flex items-center gap-2 text-lg font-bold mb-2 text-accent">
                   <TrendingUp className="w-4 h-4" />
-                  TREND
+                  TENDÊNCIA
                 </h3>
                 <p>{meme.trend}</p>
               </div>
               <div>
                 <h3 className="flex items-center gap-2 text-lg font-bold mb-2 text-secondary">
                   <Tag className="w-4 h-4" />
-                  CULTURAL REF
+                  REF. CULTURAL
                 </h3>
                 <p>{meme.culturalReference}</p>
               </div>
@@ -98,7 +98,7 @@ export default function MemeDetail() {
             <section>
               <h3 className="flex items-center gap-2 text-xl font-bold mb-3 border-b-2 border-black pb-2">
                 <MessageCircle className="w-5 h-5" />
-                CURATOR COMMENT
+                COMENTÁRIO DO CURADOR
               </h3>
               <p className="italic text-muted-foreground border-l-4 border-primary pl-4 py-1">
                 {meme.comment}

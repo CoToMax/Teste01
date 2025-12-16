@@ -21,16 +21,16 @@ export default function Home() {
     <Layout>
       <section className="mb-12 text-center max-w-2xl mx-auto">
         <h1 className="text-4xl md:text-6xl font-black mb-6 leading-none">
-          THE MEME <span className="text-primary underline decoration-wavy decoration-accent">ARCHIVE</span>
+          MEMES <span className="text-primary underline decoration-wavy decoration-accent">ENGRAÇADOS</span>
         </h1>
         <p className="text-lg text-muted-foreground mb-8">
-          A collection of digital artifacts, decoded and preserved for future generations.
+          Uma coleção de artefatos digitais, decodificados e preservados para as futuras gerações.
         </p>
         
         <div className="relative max-w-xl mx-auto">
           <input
             type="text"
-            placeholder="Search by title, content, or tag..."
+            placeholder="Pesquise por título, conteúdo ou tag..."
             className="w-full h-14 pl-12 pr-4 bg-white border-4 border-black shadow-hard text-lg font-medium focus:outline-none focus:translate-x-1 focus:translate-y-1 focus:shadow-none transition-all placeholder:text-gray-400"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -43,11 +43,11 @@ export default function Home() {
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-2xl font-bold flex items-center gap-2">
             <span className="w-3 h-3 bg-accent rounded-full animate-pulse"/>
-            LATEST DROPS
+            ÚLTIMOS LANÇAMENTOS
           </h2>
           <button className="flex items-center gap-2 font-bold text-sm hover:text-primary">
             <Filter className="w-4 h-4" />
-            FILTER
+            FILTRAR
           </button>
         </div>
 
@@ -61,14 +61,14 @@ export default function Home() {
             
             <div className="flex justify-center">
               <button className="bg-white border-4 border-black px-8 py-3 font-bold text-lg shadow-hard hover:shadow-hard-lg hover:-translate-y-1 transition-all flex items-center gap-2">
-                LOAD MORE
+                CARREGAR MAIS
                 <ChevronDown className="w-5 h-5" />
               </button>
             </div>
           </>
         ) : (
           <div className="text-center py-20 bg-white border-4 border-black border-dashed">
-            <p className="text-xl font-bold text-muted-foreground">No memes found matching your vibe.</p>
+            <p className="text-xl font-bold text-muted-foreground">Nenhum meme encontrado com essa vibe.</p>
           </div>
         )}
       </section>
