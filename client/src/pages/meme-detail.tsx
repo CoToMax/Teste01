@@ -1,18 +1,36 @@
 import { useRoute } from "wouter";
 import { Layout } from "@/components/layout";
-import { memes } from "@/lib/data";
 import NotFound from "@/pages/not-found";
 import { ArrowLeft, Tag, Info, Globe, TrendingUp, MessageCircle } from "lucide-react";
 import { Link } from "wouter";
+import { useQuery } from "@tanstack/react-query";
+import { fetchMemeById } from "@/lib/api";
 
 export default function MemeDetail() {
   const [match, params] = useRoute("/meme/:id");
   
   if (!match) return <NotFound />;
   
-  const meme = memes.find(m => m.id === params.id);
+  const memeId = parseInt(params.id);
+  const { data: meme, isLoading, error } = useQuery({
+    queryKey: ['meme', memeId],
+    queryFn: () => fetchMemeById(memeId),
+    enabled: !isNaN(memeId),
+  });
   
-  if (!meme) return <NotFound />;
+  if (isNaN(memeId)) return <NotFound />;
+  
+  if (isLoading) {
+    return (
+      <Layout>
+        <div className="text-center py-20">
+          <p className="text-xl font-bold text-muted-foreground">Carregando...</p>
+        </div>
+      </Layout>
+    );
+  }
+  
+  if (error || !meme) return <NotFound />;
 
   return (
     <Layout>

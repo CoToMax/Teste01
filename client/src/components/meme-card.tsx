@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Meme } from "@/lib/data";
+import type { Meme } from "@shared/schema";
 import { Calendar, User } from "lucide-react";
 
 export function MemeCard({ meme }: { meme: Meme }) {
